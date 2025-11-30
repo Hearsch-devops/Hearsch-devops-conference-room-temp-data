@@ -1,0 +1,47 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: localai
+  namespace: local-k8gpt-ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: localai
+  template:
+    metadata:
+      labels:
+        app: localai
+    spec:
+      containers:
+      - name: localai
+        image: ghcr.io/go-skynet/local-ai:v2.13.0-cpu
+        ports:
+        - containerPort: 8080
+        volumeMounts:
+        - mountPath: /models
+          name: localai-models
+        env:
+        - name: LOCALAI_MODELS_PATH
+          value: /models
+      volumes:
+      - name: localai-models
+        persistentVolumeClaim:
+          claimName: localai-models-pvc
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: localai
+  namespace: local-k8gpt-ai
+spec:
+  selector:
+    app: localai
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP
+

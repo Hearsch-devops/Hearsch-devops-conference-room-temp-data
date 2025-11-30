@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nishh-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nishh-frontend
+  template:
+    metadata:
+      labels:
+        app: nishh-frontend
+    spec:
+      containers:
+        - name: nishh-frontend
+          image: 95337/nishh-frontend:v1
+          ports:
+            - containerPort: 80
